@@ -2,8 +2,10 @@
 // Discover and Inspect are free; Run bills the Monid wallet, so this app
 // always sends maxCost and defaults it to 0 (free endpoints only).
 // The API key is the user's own (app.monid.ai/access/api-keys), kept in
-// localStorage, never sent anywhere except api.monid.ai.
-const BASE = "https://api.monid.ai/v1";
+// localStorage. api.monid.ai sends no CORS headers, so calls go through
+// the user's own Cloudflare Worker proxy (proxy/worker.js), which forwards
+// the Authorization header to api.monid.ai and stores/logs nothing.
+const BASE = "https://bounty-radar-monid-proxy.yasmeera0411.workers.dev/v1";
 
 async function post(path, key, body) {
   const res = await fetch(`${BASE}${path}`, {
